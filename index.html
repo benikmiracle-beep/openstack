@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Stack | Web Development Company</title>
-  <meta name="description" content="Open Stack is a web development company. We design and build responsive websites and web applications for businesses.">
-  <meta name="color-scheme" content="dark light">
+  <title>Open Stack | Web Development Organization</title>
+  <meta name="description" content="Web apps, APIs and developer tools for teams that ship. Clear scope, readable code, no black boxes.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070A14">
 
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
-  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon/favicon-180.png">
 
   <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -23,29 +23,64 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="Open Stack, back to top">
-        <img class="brand__logo brand__logo--on-dark" src="assets/images/open-stack_header-logo_on-dark.svg" alt="Open Stack" width="177" height="36">
-        <img class="brand__logo brand__logo--on-light" src="assets/images/open-stack_header-logo_on-light.svg" alt="" width="177" height="36" aria-hidden="true">
+        <img class="brand__logo" src="images/svg/open-stack_header-logo_on-dark.svg" alt="Open Stack" width="157" height="32">
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <!-- Navigation links are added in the next stage. -->
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#work">Work</a></li>
+          <li><a class="site-nav__link" href="#services">Services</a></li>
+          <li><a class="site-nav__link" href="#process">Process</a></li>
+          <li><a class="site-nav__link" href="#writing">Writing</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 class="hero__title" id="hero-title">Software, built in the open.</h1>
-        <p class="hero__lead">Open Stack is a web development company. We design and build responsive websites and web applications for businesses.</p>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Software, built in the open<span class="hero__dot">.</span></h1>
+          <p class="hero__lead">Web apps, APIs and developer tools for teams that ship. Clear scope, readable code, no black boxes.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">
+              Start a project
+              <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M4 10h11M10.75 5.75 15 10l-4.25 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="#work">See the work</a>
+          </div>
+        </div>
+
+        <div class="hero__mark" aria-hidden="true">
+          <!-- Symbol geometry and fills from images/svg/open-stack_icon_on-dark.svg -->
+          <svg class="mark" viewBox="0 0 114 100" focusable="false" role="presentation">
+            <g transform="translate(50 50)">
+              <path class="mark__cap" d="M-44.9-22A50 50 0 0 1 44.9-22Z"/>
+              <g class="mark__slab">
+                <path d="M-34-14H62A50 50 0 0 1 62 14H-34A50 50 0 0 1-34-14Z"/>
+              </g>
+              <path class="mark__cap" d="M44.9 22A50 50 0 0 1-44.9 22Z"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- Sections added in later stages: services, work, process, contact -->
+    <!-- Sections added in later stages: work, services, process, writing, contact -->
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p class="site-footer__note">&copy; <span data-year>2026</span> Open Stack. Web development company.</p>
+      <p class="site-footer__note">&copy; <span data-year>2026</span> Open Stack. Web development organization.</p>
     </div>
   </footer>
 </body>
