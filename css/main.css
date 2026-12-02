@@ -1,0 +1,328 @@
+/* Main content: hero and case studies */
+.hero {
+  padding-block: 96px 112px;
+}
+
+.hero__inner {
+  display: grid;
+  gap: 72px;
+  align-items: center;
+}
+
+.hero__title {
+  max-width: 544px;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.hero__dot {
+  color: var(--accent);
+}
+
+.hero__lead {
+  margin-top: var(--space-5);
+  max-width: 34em;
+  color: var(--text-muted);
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: 44px;
+}
+
+.hero__mark {
+  justify-self: start;
+  line-height: 0;
+}
+
+.mark {
+  width: clamp(15rem, 68vw, 22rem);
+  height: auto;
+}
+
+.mark__cap {
+  fill: var(--cloud);
+}
+
+.mark__slab path {
+  fill: var(--ultramarine-bright);
+}
+
+.mark__slab {
+  animation: mark-slide 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes mark-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+.hero__inline-logo {
+  display: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  object-fit: contain;
+}
+
+/* Full-screen responsive project accordion */
+.case-study {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100svh - var(--header-h, 4.5rem) + 16rem);
+  min-height: 34rem;
+  overflow: hidden;
+  padding: clamp(1rem, 2.5vh, 1.5rem) 0 0;
+  background: var(--bg);
+}
+
+.case-study__intro {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+.case-study__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.case-study__title {
+  max-width: 800px;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.case-study__title_highlight {
+  color: var(--accent);
+  display: block;
+}
+
+.case-study__subtitle {
+  max-width: 40rem;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.case-study__cards {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.case-study-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: var(--img) center top / cover no-repeat, var(--night, #0e1322);
+  transition: flex-grow 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card--chuks {
+  --img: url(../assets/images/chuks-fashion.jpg);
+}
+
+.card--brew {
+  --img: url(../assets/images/brew-lane.jpg);
+}
+
+.card--bruno {
+  --img: url(../assets/images/bruno-wiring.jpg);
+}
+
+.case-study-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: rgba(7, 10, 20, 0.58);
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+.case-study-card.is-active {
+  flex-grow: 6;
+}
+
+.case-study-card.is-active::before {
+  opacity: 0;
+}
+
+.case-study-card__content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: clamp(1rem, 2.6vw, 2.5rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.case-study-card__heading {
+  width: 100%;
+  min-width: 0;
+}
+
+.case-study-card__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.case-study-card.is-active .case-study-card__button {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+.case-study-card__extra {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 38rem;
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: rgba(7, 10, 20, 0.76);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  visibility: hidden;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.case-study-card.is-active .case-study-card__extra {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 150ms;
+}
+
+.case-study-card__tag {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-study-card__extra p {
+  max-width: 38rem;
+  color: color-mix(in srgb, var(--text) 84%, transparent);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+}
+
+.case-study-card__extra a {
+  width: fit-content;
+  margin-top: 0.25rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case-study-card__extra a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.case-study-card:not(.is-active) .case-study-card__content {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0.5rem;
+}
+
+.case-study-card:not(.is-active) .case-study-card__extra {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.case-study-card:not(.is-active) .case-study-card__heading {
+  width: auto;
+}
+
+.case-study-card:not(.is-active) .case-study-card__button {
+  width: auto;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* Compact prompt beneath the Case Study cards */
+.project-cta {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin: 1rem auto 1.25rem;
+  padding-inline: var(--gutter);
+}
+
+.project-cta__title {
+  max-width: 18ch;
+  color: var(--text);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.project-cta__lead {
+  max-width: 42rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+

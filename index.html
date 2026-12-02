@@ -28,7 +28,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/body.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/script.js" defer></script>
   </head>
   <body id="top">
@@ -59,7 +65,7 @@
 
         <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <ul class="site-nav__list">
-            <li><a class="site-nav__link" href="#case_study">Case Study</a></li>
+            <li><a class="site-nav__link" href="#case-study">Case Study</a></li>
             <li><a class="site-nav__link" href="#services">Services</a></li>
             <li><a class="site-nav__link" href="#process">Process</a></li>
             <li><a class="site-nav__link" href="#reviews">Reviews</a></li>
@@ -138,39 +144,73 @@
         </div>
       </section>
 
-      <section class="case-study" id="case_study" aria-labelledby="case-study-title">
-        <div class="container case-study__inner">
+      <section class="case-study" id="case-study" aria-labelledby="case-study-title">
+        <div class="case-study__intro">
+          <p class="case-study__eyebrow">Selected projects</p>
           <h2 class="case-study__title" id="case-study-title">
-            Case Study
+            Websites made for <span class="case-study__title_highlight">real businesses</span>
           </h2>
-          <p class="case-study__lead">
-            We recently worked with a client to redesign their e-commerce
-            website. The goal was to improve the user experience and increase
-            conversions.
+          <p class="case-study__subtitle">
+            Explore concept designs and websites shaped around each business, its services and its customers.
           </p>
-          <div class="case-study__content">
-            <img
-              class="case-study__image"
-              src="images/case-study-website.png"
-              alt="Screenshot of the redesigned e-commerce website"
-              width="600"
-              height="400"
-            />
-            <div class="case-study__details">
-              <h3 class="case-study__subtitle">Project Overview</h3>
-              <p>
-                The project involved a complete overhaul of the website's design,
-                including a new layout, color scheme, and typography. We also
-                implemented a new content management system to make it easier for
-                the client to update their products and content.
-              </p>
-              <a class="btn btn--secondary" href="#contact">Contact Us</a>
+        </div>
+        <div class="case-study__cards" data-case-study-cards>
+          <article class="case-study-card card--chuks is-active" data-case-study-card>
+            <div class="case-study-card__content">
+              <h3 class="case-study-card__heading">
+                <button class="case-study-card__button" type="button" aria-expanded="true" aria-controls="case-study-chuks-details">
+                  Chuks Fashion
+                </button>
+              </h3>
+              <div class="case-study-card__extra" id="case-study-chuks-details">
+                <span class="case-study-card__tag">Concept design</span>
+                <p>Made-to-measure tailoring website with a catalog, order process and WhatsApp ordering.</p>
+                <a href="https://benikmiracle-beep.github.io/chuks_fashion/" target="_blank" rel="noopener">Visit live site →</a>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <article class="case-study-card card--brew" data-case-study-card>
+            <div class="case-study-card__content">
+              <h3 class="case-study-card__heading">
+                <button class="case-study-card__button" type="button" aria-expanded="false" aria-controls="case-study-brew-details">
+                  Brew Lane Coffee
+                </button>
+              </h3>
+              <div class="case-study-card__extra" id="case-study-brew-details">
+                <span class="case-study-card__tag">Concept design</span>
+                <p>Coffee shop website with a priced menu, opening hours and visit details.</p>
+                <a href="https://benikmiracle-beep.github.io/Brew-Lane-Coffee/" target="_blank" rel="noopener">Visit live site →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-study-card card--bruno" data-case-study-card>
+            <div class="case-study-card__content">
+              <h3 class="case-study-card__heading">
+                <button class="case-study-card__button" type="button" aria-expanded="false" aria-controls="case-study-bruno-details">
+                  Bruno E.B.C Wiring
+                </button>
+              </h3>
+              <div class="case-study-card__extra" id="case-study-bruno-details">
+                <span class="case-study-card__tag">Website project</span>
+                <p>Services website for an electrical installation and wiring business.</p>
+                <a href="https://benikmiracle-beep.github.io/BrunoEletrics/" target="_blank" rel="noopener">Visit live site →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="project-cta" aria-labelledby="project-cta-title">
+          <h2 class="project-cta__title" id="project-cta-title">
+            Have a project in mind?
+          </h2>
+          <p class="project-cta__lead">
+            Tell us what your business needs, and we’ll help plan a website that fits.
+          </p>
         </div>
       </section>
 
-      <!-- Sections added in later stages: work, services, process, writing, contact -->
+      <!-- Sections added in later stages: services, process, writing, contact -->
     </main>
 
     <footer class="site-footer">

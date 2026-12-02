@@ -81,6 +81,47 @@
     }
   }
 
+  /* Responsive Case Study accordion */
+  var caseStudyCardsRoot = document.querySelector("[data-case-study-cards]");
+  if (caseStudyCardsRoot) {
+    var caseStudyCards = Array.prototype.slice.call(
+      caseStudyCardsRoot.querySelectorAll("[data-case-study-card]")
+    );
+    var caseStudyHoverQuery = window.matchMedia(
+      "(hover: hover) and (min-width: 48em)"
+    );
+
+    function openCaseStudyCard(selectedCard) {
+      caseStudyCards.forEach(function (card) {
+        var isOpen = card === selectedCard;
+        card.classList.toggle("is-active", isOpen);
+        card
+          .querySelector(".case-study-card__button")
+          .setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    caseStudyCards.forEach(function (card) {
+      var button = card.querySelector(".case-study-card__button");
+
+      card.addEventListener("pointerenter", function (event) {
+        if (caseStudyHoverQuery.matches && event.pointerType !== "touch") {
+          openCaseStudyCard(card);
+        }
+      });
+
+      card.addEventListener("click", function (event) {
+        if (!event.target.closest("a")) {
+          openCaseStudyCard(card);
+        }
+      });
+
+      button.addEventListener("focus", function () {
+        openCaseStudyCard(card);
+      });
+    });
+  }
+
   /* Footer year */
   function setYear() {
     var el = document.querySelector("[data-year]");
