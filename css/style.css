@@ -239,6 +239,102 @@ h2 {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+
+/* Small screens ---------------------------------------------------------- */
+@media (max-width: 39.999em) {
+  :root {
+    --gutter: 24px;
+    --header-h: 64px;
+    --text-body: 16px;
+    --section-y: 72px;
+  }
+
+  html {
+    scroll-padding-top: var(--header-h);
+  }
+
+  .site-header__inner {
+    gap: var(--space-3);
+    min-height: var(--header-h);
+  }
+
+  .brand__logo {
+    height: 28px;
+  }
+
+  .hero {
+    padding-block: clamp(56px, 13vh, 96px) 72px;
+  }
+
+  .hero__inner {
+    gap: 0;
+  }
+
+  .hero__title {
+    max-width: 100%;
+    font-size: clamp(2rem, 10vw, 2.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+
+  .hero__inline-logo {
+    width: 0.76em;
+    height: 0.76em;
+    vertical-align: -0.06em;
+  }
+
+  .hero__lead {
+    margin-top: 20px;
+    max-width: 34ch;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .case-study {
+    padding-block: 24px 72px;
+  }
+
+  .case-study__inner {
+    display: grid;
+    gap: 20px;
+  }
+
+  .case-study__title {
+    font-size: 24px;
+  }
+
+  .case-study__content {
+    display: grid;
+    gap: 20px;
+  }
+
+  .case-study__image {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (max-width: 22.5em) {
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
 .section {
   padding-block: var(--section-y);
 }
