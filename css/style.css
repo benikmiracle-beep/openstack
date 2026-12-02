@@ -79,7 +79,7 @@
   --section-y: 128px; /* vertical rhythm between sections */
 
   /* Layout */
-  --container-max: 1200px; /* 1200px */
+  --container-max: 1300px; /* 1200px */
   --gutter: 48px;
   --header-h: 72px;
 
@@ -272,9 +272,10 @@ h2 {
 
   .hero__title {
     max-width: 100%;
-    font-size: clamp(2rem, 10vw, 2.5rem);
+    font-size: clamp(2.5rem, 11.4vw, 3.5rem);
     line-height: 1.04;
     letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
   }
 
   .hero__inline-logo {
@@ -555,8 +556,8 @@ h2 {
   color: var(--text);
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) var,--ease,
-    border-color var(--dur-fast) var,--ease;
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
 }
 .nav-toggle:hover {
   border-color: color-mix(in srgb, var(--text-muted) 70%, var(--border));
@@ -768,10 +769,39 @@ h2 {
 }
 
 @media (min-width: 64em) {
+  :root {
+    --text-display: 88px;
+    --text-h1: 48px;
+    --text-h2: 36px;
+    --text-body: 20px;
+    --text-small: 16px;
+  }
+
+  body {
+    font-size: var(--text-body);
+  }
+
+  .site-nav__link,
+  .site-nav__link-quote,
+  .site-nav__link-book {
+    font-size: 16px;
+  }
+
+  .btn {
+    font-size: 1.125rem;
+  }
+
+  .hero__lead {
+    font-size: 26px;
+  }
+
   .hero {
     display: flex;
     align-items: center;
     min-height: calc(100svh - var(--header-h));
+  }
+  .hero__title {
+    font-size: var(--text-display);
   }
   .hero > .container {
     flex: 1 1 auto;
