@@ -241,7 +241,7 @@ h2 {
 }
 
 /* Small screens ---------------------------------------------------------- */
-@media (max-width: 39.999em) {
+@media (max-width: 48.75em) {
   :root {
     --gutter: 24px;
     --header-h: 64px;
