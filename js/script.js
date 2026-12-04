@@ -5,8 +5,7 @@
   var root = document.documentElement;
   var THEME_KEY = "open-stack-theme";
 
-  /* The concept is a dark-canvas brand. A saved light preference is honoured
-     for later stages; with no saved choice the site stays dark. */
+  /* Keep the visitor's selected theme across page visits. */
   function getSavedTheme() {
     try {
       var t = localStorage.getItem(THEME_KEY);
@@ -16,10 +15,21 @@
     }
   }
   function applyTheme(theme) {
-    if (theme) {
-      root.setAttribute("data-theme", theme);
-    } else {
-      root.removeAttribute("data-theme");
+    root.setAttribute("data-theme", theme);
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#070A14");
+    }
+    document.querySelectorAll("[data-theme-src-light][data-theme-src-dark]").forEach(function (image) {
+      image.setAttribute("src", theme === "light" ? image.dataset.themeSrcLight : image.dataset.themeSrcDark);
+    });
+    document.querySelectorAll("[data-icon-light][data-icon-dark]").forEach(function (icon) {
+      icon.setAttribute("src", theme === "light" ? icon.dataset.iconLight : icon.dataset.iconDark);
+    });
+    var themeButton = document.querySelector("[data-theme-toggle]");
+    if (themeButton) {
+      var nextTheme = theme === "light" ? "dark" : "light";
+      themeButton.setAttribute("aria-label", "Switch to " + nextTheme + " theme");
     }
   }
   applyTheme(getSavedTheme() || "dark");
@@ -79,6 +89,20 @@
     } else {
       desktopQuery.addListener(onBreakpointChange);
     }
+  }
+
+  var themeToggle = document.querySelector("[data-theme-toggle]");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var nextTheme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(THEME_KEY, nextTheme);
+      } catch (e) {
+        /* The switch still works for this page when storage is unavailable. */
+      }
+      applyTheme(nextTheme);
+      if (toggle && nav) setNavOpen(false);
+    });
   }
 
   /* Responsive Case Study accordion */

@@ -8,7 +8,7 @@
       name="description"
       content="Open Stack is a web development and design company. We design and build responsive websites and web applications for businesses."
     />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#070A14" />
 
     <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml" />
@@ -46,6 +46,8 @@
           <img
             class="brand__logo"
             src="images/svg/open-stack_header-logo_on-dark.svg"
+            data-theme-src-light="images/svg/open-stack_header-logo_on-light.svg"
+            data-theme-src-dark="images/svg/open-stack_header-logo_on-dark.svg"
             alt="Open Stack"
             width="157"
             height="32"
@@ -70,6 +72,7 @@
             <li><a class="site-nav__link" href="#process">Process</a></li>
             <li><a class="site-nav__link" href="#reviews">Reviews</a></li>
             <li><a class="site-nav__link" href="#about">About</a></li>
+
             <li><a class="site-nav__link" href="#faq">FAQ</a></li>
             <li>
               <a class="site-nav__link-quote" href="#get-a-quote"
@@ -78,6 +81,12 @@
             </li>
             <li>
               <a class="site-nav__link-book" href="#contact">Contact</a>
+            </li>
+            <li class="site-nav__theme-item">
+              <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <img class="theme-toggle__sun" src="assets/icons/light-theme/sun.svg" alt="" aria-hidden="true" width="24" height="24" />
+                <img class="theme-toggle__moon" src="assets/icons/light-theme/moon.svg" alt="" aria-hidden="true" width="24" height="24" />
+              </button>
             </li>
           </ul>
         </nav>
@@ -93,6 +102,8 @@
               <img
                 class="hero__inline-logo"
                 src="images/svg/open-stack_icon_on-dark.svg"
+                data-theme-src-light="images/svg/open-stack_icon_on-light.svg"
+                data-theme-src-dark="images/svg/open-stack_icon_on-dark.svg"
                 alt="Open Stack"
               />
             </h1>
@@ -143,6 +154,8 @@
           </div>
         </div>
       </section>
+
+
 
       <section class="case-study" id="case-study" aria-labelledby="case-study-title">
         <div class="case-study__intro">
@@ -210,7 +223,47 @@
         </div>
       </section>
 
-      <!-- Sections added in later stages: services, process, writing, contact -->
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="services__inner">
+          <header class="services__intro">
+            <p class="services__eyebrow">What we do</p>
+            <div class="services__heading-row">
+              <h2 class="services__title" id="services-title">Websites built to move<br class="services__break" /> your business forward.</h2>
+              <p class="services__lead">From the first idea to the next big improvement, we create thoughtful digital experiences that work hard for your business.</p>
+            </div>
+          </header>
+
+          <div class="services__grid">
+            <article class="service-card service-card--one">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/business-website-dark.svg" data-icon-dark="assets/icons/dark-theme/business-website-dark.svg" data-icon-light="assets/icons/light-theme/business-website-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">01 / FOUNDATIONS</span><h3>Business website design &amp; development</h3><p>Professional websites that help your business show up with confidence and earn trust from the first click.</p><a href="#contact" aria-label="Talk to us about a business website">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="service-card service-card--two">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/custom-development-dark.svg" data-icon-dark="assets/icons/dark-theme/custom-development-dark.svg" data-icon-light="assets/icons/light-theme/custom-development-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">02 / MADE TO FIT</span><h3>Custom website development</h3><p>Purpose-built websites shaped around the way your business works and where you want to take it.</p><a href="#contact" aria-label="Talk to us about custom website development">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="service-card service-card--three">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/e-commerce-dark.svg" data-icon-dark="assets/icons/dark-theme/e-commerce-dark.svg" data-icon-light="assets/icons/light-theme/e-commerce-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">03 / SELL ONLINE</span><h3>E-commerce website development</h3><p>A smoother way to sell online, with product listings, a considered cart and checkout that gets customers through.</p><a href="#contact" aria-label="Talk to us about e-commerce website development">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="service-card service-card--four">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/responsive-design-dark.svg" data-icon-dark="assets/icons/dark-theme/responsive-design-dark.svg" data-icon-light="assets/icons/light-theme/responsive-design-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">04 / EVERY SCREEN</span><h3>Responsive web design</h3><p>Clear, easy-to-use experiences that feel right on phones, tablets and desktops alike.</p><a href="#contact" aria-label="Talk to us about responsive web design">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="service-card service-card--five">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/website-redesign-dark.svg" data-icon-dark="assets/icons/dark-theme/website-redesign-dark.svg" data-icon-light="assets/icons/light-theme/website-redesign-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">05 / A FRESH START</span><h3>Website redesign</h3><p>Turn an outdated site into a modern, useful experience that reflects the business you are today.</p><a href="#contact" aria-label="Talk to us about a website redesign">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="service-card service-card--six">
+              <div class="service-card__icon-wrap"><img class="service-card__icon" src="assets/icons/dark-theme/maintenance-dark.svg" data-icon-dark="assets/icons/dark-theme/maintenance-dark.svg" data-icon-light="assets/icons/light-theme/maintenance-light.svg" alt="" aria-hidden="true" width="24" height="24" /></div>
+              <div class="service-card__body"><span class="service-card__number">06 / HERE FOR THE LONG RUN</span><h3>Website maintenance &amp; improvements</h3><p>Practical updates, fixes and improvements to keep your website reliable as your business grows.</p><a href="#contact" aria-label="Talk to us about website maintenance and improvements">Explore service <span aria-hidden="true">↗</span></a></div>
+            </article>
+          </div>
+          <div class="services__footer"><span>Good work starts with a conversation.</span><a href="#contact">Tell us what you need <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <!-- Sections added in later stages: process, writing, contact -->
     </main>
 
     <footer class="site-footer">

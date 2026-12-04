@@ -91,6 +91,12 @@
   --accent: var(--ultramarine-bright);
   --on-accent: var(--ink);
   --focus: var(--ice);
+  --service-card-bg: rgba(21, 28, 47, .82);
+  --service-muted: #aab2c7;
+  --service-number: #8d9bbd;
+  --service-border: rgba(201, 212, 255, .14);
+  --service-icon-bg: rgba(201, 212, 255, .05);
+  --service-footer-bg: rgba(15, 21, 37, .72);
 }
 
 :root[data-theme="light"] {
@@ -103,6 +109,12 @@
   --accent: var(--ultramarine);
   --on-accent: var(--white);
   --focus: var(--ultramarine);
+  --service-card-bg: #ffffff;
+  --service-muted: #515a6b;
+  --service-number: #65718a;
+  --service-border: rgba(7, 10, 20, .14);
+  --service-icon-bg: #f1f3f8;
+  --service-footer-bg: #f7f8fb;
 }
 
 /* 4. Reset and base */
