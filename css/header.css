@@ -13,16 +13,25 @@
 .site-header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
+  justify-content: flex-start;
+  gap: 12px;
   min-height: calc(var(--header-h) - var(--border-w));
 }
 
 .brand {
   display: inline-flex;
+  order: 1;
   align-items: center;
   border-radius: 4px;
 }
+
+.site-nav {
+  order: 2;
+  margin-left: auto;
+}
+
+.theme-toggle { order: 3; }
+.nav-toggle { order: 4; }
 
 .brand__logo {
   height: 32px;

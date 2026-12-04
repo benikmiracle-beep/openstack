@@ -105,6 +105,73 @@
     });
   }
 
+  /* Mobile services rail with a persistent selector and one details panel. */
+  var servicesSection = document.querySelector(".services");
+  var servicePicker = document.querySelector("[data-service-picker]");
+  var serviceDetail = document.querySelector("[data-service-detail]");
+  if (servicesSection && servicePicker && serviceDetail) {
+    var serviceCards = Array.prototype.slice.call(
+      servicesSection.querySelectorAll(".service-card")
+    );
+
+    function showServiceDetails(card, selectedButton) {
+      servicePicker.querySelectorAll("button").forEach(function (button) {
+        var selected = button === selectedButton;
+        button.setAttribute("aria-pressed", String(selected));
+        button.classList.toggle("is-selected", selected);
+      });
+
+      var title = card.querySelector("h3");
+      var icon = card.querySelector(".service-card__icon");
+      var paragraph = card.querySelector(".service-card__body p");
+      var link = card.querySelector(".service-card__body a");
+      var detailHeading = document.createElement("h3");
+      detailHeading.className = "services__mobile-detail-title";
+      detailHeading.id = "mobile-service-detail-title";
+      detailHeading.textContent = title.textContent;
+      var detailParagraph = paragraph.cloneNode(true);
+      var detailLink = link.cloneNode(true);
+      var detailIcon = icon.cloneNode(true);
+      detailIcon.className = "services__mobile-detail-icon";
+      var detailHeader = document.createElement("div");
+      detailHeader.className = "services__mobile-detail-header";
+      detailHeader.append(detailIcon, detailHeading);
+      serviceDetail.replaceChildren(detailHeader, detailParagraph, detailLink);
+      serviceDetail.setAttribute("aria-labelledby", detailHeading.id);
+      serviceDetail.hidden = false;
+    }
+
+    serviceCards.forEach(function (card) {
+      var title = card.querySelector("h3");
+      var icon = card.querySelector(".service-card__icon");
+      var button = document.createElement("button");
+      button.className = "service-picker__button";
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", title.textContent + ": " + card.dataset.mobileSummary);
+
+      var iconWrap = document.createElement("span");
+      iconWrap.className = "service-picker__icon-wrap";
+      var iconClone = icon.cloneNode(true);
+      iconClone.className = "service-picker__icon";
+      iconWrap.appendChild(iconClone);
+
+      var titleClone = document.createElement("span");
+      titleClone.className = "service-picker__title";
+      titleClone.textContent = title.textContent;
+      var summary = document.createElement("span");
+      summary.className = "service-picker__summary";
+      summary.textContent = card.dataset.mobileSummary;
+      button.append(iconWrap, titleClone, summary);
+      button.addEventListener("click", function () {
+        showServiceDetails(card, button);
+      });
+      servicePicker.appendChild(button);
+    });
+
+    servicesSection.classList.add("has-mobile-picker");
+  }
+
   /* Responsive Case Study accordion */
   var caseStudyCardsRoot = document.querySelector("[data-case-study-cards]");
   if (caseStudyCardsRoot) {

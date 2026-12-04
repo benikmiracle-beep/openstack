@@ -176,14 +176,12 @@
   content: "";
   pointer-events: none;
   opacity: 0;
-  background: conic-gradient(
-    from var(--service-trace-angle, 0deg),
-    transparent 0deg 285deg,
-    color-mix(in srgb, var(--accent) 28%, transparent) 310deg,
-    var(--accent) 330deg,
-    color-mix(in srgb, var(--accent) 28%, transparent) 345deg,
-    transparent 360deg
-  );
+  background: conic-gradient(from var(--service-trace-angle, 0deg),
+      transparent 0deg 285deg,
+      color-mix(in srgb, var(--accent) 28%, transparent) 310deg,
+      var(--accent) 330deg,
+      color-mix(in srgb, var(--accent) 28%, transparent) 345deg,
+      transparent 360deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -204,7 +202,9 @@
 }
 
 @keyframes service-border-trace {
-  to { --service-trace-angle: 360deg; }
+  to {
+    --service-trace-angle: 360deg;
+  }
 }
 
 .service-card__body {
@@ -289,12 +289,65 @@
 .service-card__icon {
   width: 24px;
   height: 24px;
-  transition: transform 220ms cubic-bezier(.2,.7,.2,1);
+  transition: transform 220ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .service-card:hover .service-card__icon,
 .service-card:focus-within .service-card__icon {
   transform: translateY(-2px) scale(1.08);
+}
+
+.services__mobile-picker,
+.services__mobile-detail {
+  display: none;
+}
+
+.services__mobile-detail[hidden] {
+  display: none !important;
+}
+
+.services__mobile-detail:not([hidden]) {
+  display: grid;
+  gap: .8rem;
+  margin-top: .7rem;
+  padding: 1.15rem;
+  border: 1px solid var(--service-border);
+  border-radius: 14px;
+  background: var(--service-card-bg);
+}
+
+.services__mobile-detail-header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.services__mobile-detail-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.services__mobile-detail-title {
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+
+.services__mobile-detail p {
+  color: var(--service-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.services__mobile-detail a {
+  width: fit-content;
+  color: var(--text);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.services__mobile-detail a span {
+  color: var(--accent);
 }
 
 /* Full-screen responsive project accordion */
