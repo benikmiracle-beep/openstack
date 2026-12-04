@@ -97,6 +97,12 @@
   --service-border: rgba(201, 212, 255, .14);
   --service-icon-bg: rgba(201, 212, 255, .05);
   --service-footer-bg: rgba(11, 15, 26, 0.82);
+  --case-card-text: #ffffff;
+  --case-card-overlay: rgba(7, 10, 20, .58);
+  --case-card-overlay-active-opacity: .45;
+  --case-extra-bg: rgba(7, 10, 20, .82);
+  --case-copy: rgba(255, 255, 255, .88);
+  --case-text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
 }
 
 :root[data-theme="light"] {
@@ -115,6 +121,12 @@
   --service-border: rgba(7, 10, 20, .14);
   --service-icon-bg: #f1f3f8;
   --service-footer-bg: #f7f8fb;
+  --case-card-text: #010102;
+  --case-card-overlay: rgba(255, 255, 255, .62);
+  --case-card-overlay-active-opacity: .15;
+  --case-extra-bg: rgba(255, 255, 255, 0.671);
+  --case-copy: #303747;
+  --case-text-shadow: 0 0px 0px rgba(255, 255, 255, .65);
 }
 
 /* 4. Reset and base */
