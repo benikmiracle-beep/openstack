@@ -394,7 +394,8 @@
   letter-spacing: -0.045em;
 }
 
-.case-study__title_highlight {
+.case-study__title_highlight,
+.services__title_highlight {
   color: var(--accent);
   display: block;
 }
