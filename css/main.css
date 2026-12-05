@@ -146,6 +146,16 @@
   line-height: 1.65;
 }
 
+.service__instructions {
+  display: none;
+  margin: .75rem 0px 10px 0px;
+  color: var(--service-muted);
+  font-size: .88rem;
+  line-height: 1.55;
+  flex-direction: column;
+  justify-self: center;
+}
+
 .services__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
