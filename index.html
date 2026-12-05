@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/process.css" />
     <script src="js/script.js" defer></script>
   </head>
   <body id="top">
@@ -282,7 +283,37 @@
         </div>
       </section>
 
-      <!-- Sections added in later stages: process, writing, contact -->
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="process__inner">
+          <div class="process__intro">
+            <p class="process__eyebrow">A thoughtful process, from first call to launch</p>
+            <div class="process__introduction">
+              <h2 class="process__heading" id="process-title">Good work starts with a clear plan.</h2>
+              <p>We take you from an initial conversation to a website ready for your business.</p>
+            </div>
+            <p class="process__summary">Every stage has a clear purpose, a chance to share your feedback, and a steady path to launch.</p>
+          </div>
+          <div class="process__toolbar">
+            <p class="process__hint">Choose a step to find out what happens</p>
+            <div class="process__controls" aria-label="Process timeline controls">
+              <button class="process__arrow process__play" type="button" data-process-toggle aria-label="Pause automatic scrolling" aria-pressed="false"><span data-process-toggle-icon aria-hidden="true">Ⅱ</span><span class="visually-hidden" data-process-toggle-label>Pause automatic scrolling</span></button>
+              <button class="process__arrow" type="button" data-process-direction="-1" aria-label="Previous process step"><span aria-hidden="true">←</span></button>
+              <button class="process__arrow" type="button" data-process-direction="1" aria-label="Next process step"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="process__viewport" data-process-viewport aria-label="Website project process timeline. Swipe to explore steps." tabindex="0">
+            <div class="process__track" data-process-track aria-live="off"></div>
+          </div>
+          <section class="process__details" data-process-details aria-labelledby="process-detail-title" aria-live="polite">
+            <p class="process__detail-label">YOUR PROJECT, STEP <span data-process-count>01 / 08</span></p>
+            <div class="process__detail-copy">
+              <h3 class="process__detail-title" id="process-detail-title" data-process-title></h3>
+              <p class="process__detail-description" data-process-description></p>
+            </div>
+            <span class="process__detail-mark" aria-hidden="true">↗</span>
+          </section>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

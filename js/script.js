@@ -172,6 +172,193 @@
     servicesSection.classList.add("has-mobile-picker");
   }
 
+  /* Continuously looping, accessible website process timeline. */
+  var processTrack = document.querySelector("[data-process-track]");
+  var processViewport = document.querySelector("[data-process-viewport]");
+  if (processTrack && processViewport) {
+    var processSteps = [
+      ["Discovery & Consultation", "We start by understanding your business, goals, audience, and the purpose of your website. This gives us a clear picture of what you need and how we can help."],
+      ["Requirements & Project Scope", "We agree on the website’s features, content needs, and project scope so everyone understands what we’re building before work begins."],
+      ["Planning & Structure", "We organise your pages, content, and navigation into a clear, considered structure that makes your website easy to understand and use."],
+      ["Creative Direction & Design", "We develop the visual direction for your website, from layout, colours, and typography to the overall look and feel."],
+      ["Design Preview & Revisions", "You can explore an interactive website preview and share your feedback. We refine the design together until you’re happy with the direction."],
+      ["Website Development", "Once you approve the design, we build your website and bring its visual elements, content, and required features together."],
+      ["Testing & Quality Assurance", "We check your website across devices and browsers, test each feature, improve performance, and fix any issues before launch."],
+      ["Launch & Handover", "We deploy your finished website, perform final checks, and hand it over, ready to support your business online."]
+    ];
+    var processButtons = [];
+    var selectedProcessIndex = 0;
+    var processAnimation = null;
+    var processStepWidth = 0;
+    var processSpeed = 50; // pixels per second
+    var processNavigationRemaining = 0;
+    var processPausedByUser = false;
+    var processMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var processTitle = document.querySelector("[data-process-title]");
+    var processDescription = document.querySelector("[data-process-description]");
+    var processCount = document.querySelector("[data-process-count]");
+    var processToggle = document.querySelector("[data-process-toggle]");
+
+    function isProcessPaused() {
+      return processPausedByUser || processMotionQuery.matches;
+    }
+
+    function refreshProcessAnimation() {
+      if (isProcessPaused()) stopProcessAnimation();
+      else startProcessAnimation();
+    }
+
+    function navigateProcess(direction) {
+      updateProcessSelection(selectedProcessIndex + direction, false);
+      if (processMotionQuery.matches || processPausedByUser) {
+        var loopWidth = processStepWidth * processSteps.length;
+        processViewport.scrollLeft = ((processViewport.scrollLeft + direction * processStepWidth) % loopWidth + loopWidth) % loopWidth;
+      } else {
+        processNavigationRemaining += direction * processStepWidth;
+        refreshProcessAnimation();
+      }
+    }
+
+    function updateProcessSelection(index, focus) {
+      selectedProcessIndex = (index + processSteps.length) % processSteps.length;
+      processTrack.querySelectorAll("[data-process-step]").forEach(function (button) {
+        var selected = Number(button.dataset.processStep) === selectedProcessIndex;
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected && focus && !button.classList.contains("process-card--copy")) button.focus();
+      });
+      processTitle.textContent = processSteps[selectedProcessIndex][0];
+      processDescription.textContent = processSteps[selectedProcessIndex][1];
+      processCount.textContent = String(selectedProcessIndex + 1).padStart(2, "0") + " / " + String(processSteps.length).padStart(2, "0");
+      var detailCopy = document.querySelector(".process__detail-copy");
+      if (detailCopy && !processMotionQuery.matches && typeof detailCopy.animate === "function") {
+        detailCopy.animate(
+          [
+            { opacity: 0, transform: "translateY(7px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 240, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+        );
+      }
+    }
+
+    function createProcessCard(index, copy) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "process-card";
+      button.dataset.processStep = String(index);
+      button.setAttribute("aria-pressed", "false");
+      if (copy) {
+        button.classList.add("process-card--copy");
+        button.tabIndex = -1;
+        button.setAttribute("aria-hidden", "true");
+      }
+      var top = document.createElement("span");
+      top.className = "process-card__top";
+      var number = document.createElement("span");
+      number.className = "process-card__number";
+      number.textContent = "STEP " + String(index + 1).padStart(2, "0");
+      var arrow = document.createElement("span");
+      arrow.className = "process-card__arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = String(index + 1).padStart(2, "0");
+      top.append(number, arrow);
+      var title = document.createElement("span");
+      title.className = "process-card__title";
+      title.textContent = processSteps[index][0];
+      var bottom = document.createElement("span");
+      bottom.className = "process-card__bottom";
+      bottom.textContent = "OPEN STEP";
+      button.append(top, title, bottom);
+      if (!copy) processButtons.push(button);
+      return button;
+    }
+
+    processSteps.forEach(function (_, index) {
+      processTrack.appendChild(createProcessCard(index, false));
+    });
+    processSteps.forEach(function (_, index) {
+      processTrack.appendChild(createProcessCard(index, true));
+    });
+    processStepWidth = processButtons[0].offsetWidth + 14;
+    processTrack.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-process-step]");
+      if (button) {
+        updateProcessSelection(Number(button.dataset.processStep), false);
+      }
+    });
+    document.querySelectorAll("[data-process-direction]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        navigateProcess(Number(button.dataset.processDirection));
+      });
+    });
+    if (processToggle) {
+      processToggle.addEventListener("click", function () {
+        processPausedByUser = !processPausedByUser;
+        var isPaused = processPausedByUser;
+        processToggle.setAttribute("aria-pressed", String(isPaused));
+        processToggle.setAttribute("aria-label", isPaused ? "Play automatic scrolling" : "Pause automatic scrolling");
+        var toggleIcon = processToggle.querySelector("[data-process-toggle-icon]");
+        var toggleLabel = processToggle.querySelector("[data-process-toggle-label]");
+        if (toggleIcon) toggleIcon.textContent = isPaused ? "▶" : "Ⅱ";
+        if (toggleLabel) toggleLabel.textContent = isPaused ? "Play automatic scrolling" : "Pause automatic scrolling";
+        refreshProcessAnimation();
+      });
+    }
+    processViewport.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigateProcess(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
+
+    function startProcessAnimation() {
+      if (isProcessPaused() || processAnimation) return;
+      processStepWidth = processButtons[0].offsetWidth + 14;
+      var lastTime = 0;
+      function frame(time) {
+        if (!processAnimation) return;
+        if (lastTime) {
+          var elapsed = Math.min(time - lastTime, 48);
+          var automaticMovement = processPausedByUser ? 0 : elapsed * processSpeed / 1000;
+          var manualMovement = Math.sign(processNavigationRemaining) * Math.min(Math.abs(processNavigationRemaining), elapsed * 1.15);
+          processNavigationRemaining -= manualMovement;
+          processViewport.scrollLeft += automaticMovement + manualMovement;
+          if (processViewport.scrollLeft >= processStepWidth * processSteps.length) {
+            processViewport.scrollLeft -= processStepWidth * processSteps.length;
+          }
+        }
+        lastTime = time;
+        processAnimation = window.requestAnimationFrame(frame);
+      }
+      processAnimation = window.requestAnimationFrame(frame);
+    }
+    function stopProcessAnimation() {
+      if (processAnimation) window.cancelAnimationFrame(processAnimation);
+      processAnimation = null;
+    }
+    processViewport.addEventListener("touchstart", stopProcessAnimation, { passive: true });
+    processViewport.addEventListener("touchend", function () {
+      window.setTimeout(startProcessAnimation, 1400);
+    }, { passive: true });
+    processViewport.addEventListener("touchcancel", startProcessAnimation, { passive: true });
+    var processTouchStartX = null;
+    processViewport.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "touch") processTouchStartX = event.clientX;
+    }, { passive: true });
+    processViewport.addEventListener("pointerup", function (event) {
+      if (event.pointerType !== "touch" || processTouchStartX === null) return;
+      var distance = event.clientX - processTouchStartX;
+      processTouchStartX = null;
+      if (Math.abs(distance) > 32) navigateProcess(distance < 0 ? 1 : -1);
+    }, { passive: true });
+    processMotionQuery.addEventListener("change", refreshProcessAnimation);
+    window.addEventListener("resize", function () {
+      processStepWidth = processButtons[0].offsetWidth + 14;
+    });
+    updateProcessSelection(0, false);
+    refreshProcessAnimation();
+  }
+
   /* Responsive Case Study accordion */
   var caseStudyCardsRoot = document.querySelector("[data-case-study-cards]");
   if (caseStudyCardsRoot) {
