@@ -399,6 +399,51 @@
     });
   }
 
+  /* Clearly labeled sample testimonials for the Reviews carousel. */
+  var reviewPeople = document.querySelector("[data-review-people]");
+  var reviewCarousel = document.querySelector("[data-review-carousel]");
+  if (reviewPeople && reviewCarousel) {
+    var reviewCards = Array.prototype.slice.call(reviewCarousel.querySelectorAll("[data-review-card]"));
+    var selectedReview = 0;
+
+    function showReview(index) {
+      selectedReview = (index + reviewCards.length) % reviewCards.length;
+      reviewCards.forEach(function (card) {
+        var cardIndex = Number(card.dataset.reviewIndex);
+        var difference = (cardIndex - selectedReview + reviewCards.length) % reviewCards.length;
+        var previous = difference === reviewCards.length - 1;
+        var active = difference === 0;
+        var next = difference === 1;
+        card.hidden = !previous && !active && !next;
+        card.classList.toggle("review-card--side", previous || next);
+        card.classList.toggle("review-card--active", active);
+        card.style.order = previous ? "0" : active ? "1" : "2";
+        card.setAttribute("aria-hidden", String(!active));
+        if (active) card.setAttribute("aria-current", "true");
+        else card.removeAttribute("aria-current");
+      });
+      reviewPeople.querySelectorAll("[data-review-index]").forEach(function (button, buttonIndex) {
+        var selected = buttonIndex === selectedReview;
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    reviewPeople.querySelectorAll("[data-review-index]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        showReview(Number(button.dataset.reviewIndex));
+      });
+    });
+
+    document.querySelectorAll("[data-review-direction]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        showReview(selectedReview + Number(button.dataset.reviewDirection));
+      });
+    });
+    showReview(0);
+  }
+
   /* Footer year */
   function setYear() {
     var el = document.querySelector("[data-year]");
