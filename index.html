@@ -296,9 +296,12 @@
           <div class="process__toolbar">
             <p class="process__hint">Choose a step to find out what happens</p>
             <div class="process__controls" aria-label="Process timeline controls">
-              <button class="process__arrow process__play" type="button" data-process-toggle aria-label="Pause automatic scrolling" aria-pressed="false"><span data-process-toggle-icon aria-hidden="true">Ⅱ</span><span class="visually-hidden" data-process-toggle-label>Pause automatic scrolling</span></button>
-              <button class="process__arrow" type="button" data-process-direction="-1" aria-label="Previous process step"><span aria-hidden="true">←</span></button>
-              <button class="process__arrow" type="button" data-process-direction="1" aria-label="Next process step"><span aria-hidden="true">→</span></button>
+              <button class="process__arrow process__play" type="button" data-process-toggle aria-label="Pause automatic scrolling" aria-pressed="false"><img class="process-control__icon process-control__icon--pause" src="assets/icons/dark-theme/pause-dark.svg" data-icon-light="assets/icons/light-theme/pause-light.svg" data-icon-dark="assets/icons/dark-theme/pause-dark.svg" alt="" aria-hidden="true" width="24" height="24" /><img class="process-control__icon process-control__icon--play" src="assets/icons/dark-theme/play-dark.svg" data-icon-light="assets/icons/light-theme/play-light.svg" data-icon-dark="assets/icons/dark-theme/play-dark.svg" alt="" aria-hidden="true" width="24" height="24" />
+                <span class="visually-hidden" data-process-toggle-label>Pause automatic scrolling</span>
+              </button>
+              <button class="process__arrow" type="button" data-process-direction="-1" aria-label="Previous process step"><img class="process-control__icon" src="assets/icons/dark-theme/arrow-left-dark.svg" data-icon-light="assets/icons/light-theme/arrow-left-light.svg" data-icon-dark="assets/icons/dark-theme/arrow-left-dark.svg" alt="" aria-hidden="true" width="24" height="24" /></button>
+              <button class="process__arrow" type="button" data-process-direction="1" aria-label="Next process step"><img class="process-control__icon" src="assets/icons/dark-theme/arrow-right-dark.svg" data-icon-light="assets/icons/light-theme/arrow-right-light.svg" data-icon-dark="assets/icons/dark-theme/arrow-right-dark.svg" alt="" aria-hidden="true" width="24" height="24" /></button>
+              
             </div>
           </div>
           <div class="process__viewport" data-process-viewport aria-label="Website project process timeline. Swipe to explore steps." tabindex="0">

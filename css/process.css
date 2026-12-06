@@ -73,13 +73,29 @@
   gap: 8px;
 }
 
+.process-control__icon {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  pointer-events: none;
+}
+
+.process-control__icon--play { display: none; }
+.process__play[aria-pressed="true"] .process-control__icon--pause { display: none; }
+.process__play[aria-pressed="true"] .process-control__icon--play { display: block; }
+
 .process__arrow {
+  position: relative;
   display: grid;
   width: 42px;
   height: 42px;
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 50%;
+  overflow: hidden;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -88,10 +104,37 @@
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.process__arrow:hover {
-  border-color: #284dff;
-  background: #284dff;
-  color: white;
+.process__arrow:hover,
+.process__arrow:focus-visible {
+  border-color: var(--accent);
+}
+
+.process__arrow::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(from var(--process-trace-angle, 0deg),
+    transparent 0deg 285deg,
+    color-mix(in srgb, var(--accent) 28%, transparent) 310deg,
+    var(--accent) 330deg,
+    color-mix(in srgb, var(--accent) 28%, transparent) 345deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 180ms ease;
+}
+
+.process__arrow:hover::after,
+.process__arrow:focus-visible::after {
+  opacity: 1;
+  animation: process-border-trace 2.4s linear infinite;
 }
 
 .process__viewport {
@@ -277,7 +320,6 @@
   .process__introduction > p, .process__summary { font-size: .9rem; }
   .process__controls { gap: 6px; }
   .process__arrow { width: 38px; height: 38px; }
-  .process__play { font-size: .83rem; }
   .process-card { width: min(76vw, 260px); min-height: 220px; padding: 22px; border-radius: 16px; }
   .process__details { grid-template-columns: 1fr auto; gap: 14px; height: 220px; }
   .process__detail-label { grid-column: 1 / -1; }

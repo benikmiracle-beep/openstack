@@ -297,13 +297,12 @@
         var isPaused = processPausedByUser;
         processToggle.setAttribute("aria-pressed", String(isPaused));
         processToggle.setAttribute("aria-label", isPaused ? "Play automatic scrolling" : "Pause automatic scrolling");
-        var toggleIcon = processToggle.querySelector("[data-process-toggle-icon]");
         var toggleLabel = processToggle.querySelector("[data-process-toggle-label]");
-        if (toggleIcon) toggleIcon.textContent = isPaused ? "▶" : "Ⅱ";
         if (toggleLabel) toggleLabel.textContent = isPaused ? "Play automatic scrolling" : "Pause automatic scrolling";
         refreshProcessAnimation();
       });
     }
+    
     processViewport.addEventListener("keydown", function (event) {
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
