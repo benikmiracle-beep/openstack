@@ -75,7 +75,16 @@
 }
 
 .site-footer__logo {
-  
+  display: inline-block;
+  width: 145px;
+  max-width: 100%;
+}
+
+.site-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .site-footer__brand p {
