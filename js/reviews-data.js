@@ -20,7 +20,12 @@
     delete window[callbackName];
     if (!Array.isArray(reviews)) return showLoadError();
     if (moreButton) moreButton.hidden = reviews.length === 0;
-    var featuredReviews = reviews.filter(function (review) { return review.featured === true; }).slice(0, 7);
+    var featuredReviews = reviews
+      .filter(function (review) { return Number(review.rating) > 0; })
+      .sort(function (first, second) {
+        return Number(second.rating || 0) - Number(first.rating || 0);
+      })
+      .slice(0, 7);
     if (!featuredReviews.length) {
       if (emptyMessage) {
         emptyMessage.hidden = false;
@@ -77,6 +82,7 @@
       card.dataset.reviewIndex = String(reviewIndex);
       var meta = document.createElement("div");
       meta.className = "review-card__meta";
+      addText(meta, "p", "review-card__category", "Customers review");
       var tags = document.createElement("div");
       tags.className = "review-card__tags";
       (Array.isArray(review.tags) ? review.tags : []).forEach(function (tag) { addText(tags, "span", "review-card__tag", tag); });

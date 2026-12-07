@@ -64,6 +64,7 @@
 
     var meta = document.createElement("div");
     meta.className = "review-card__meta";
+    addText(meta, "p", "review-card__category", "Customers review");
     var tags = document.createElement("div");
     tags.className = "review-card__tags";
     (Array.isArray(review.tags) ? review.tags : []).forEach(function (tag) { addText(tags, "span", "review-card__tag", tag); });
