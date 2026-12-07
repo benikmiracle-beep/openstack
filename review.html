@@ -32,10 +32,6 @@
       </div>
 
       <form class="review-form" data-review-form>
-        <div class="review-form__trap" aria-hidden="true">
-          <label for="company-site">Leave this field empty</label>
-          <input id="company-site" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
         <fieldset class="rating-field">
           <legend>How would you rate your experience? <span aria-hidden="true">*</span></legend>
           <div class="rating-picker">
@@ -89,6 +85,12 @@
         </fieldset>
 
         <div class="field">
+          <label for="review-headline">Review headline <span aria-hidden="true">*</span></label>
+          <input id="review-headline" name="headline" type="text" maxlength="100" required placeholder="Summarise your experience in a few words" />
+          <p class="field-hint">This appears in bold above your review.</p>
+        </div>
+
+        <div class="field">
           <label for="review-text">Your review <span aria-hidden="true">*</span></label>
           <textarea id="review-text" name="review" rows="6" maxlength="1200" required placeholder="What stood out about working with us? Tell us about the process, the result, or anything you think future clients should know."></textarea>
           <div class="field-meta"><span>Share as much or as little as you like.</span><span><span data-count>0</span> / 1200</span></div>
@@ -111,14 +113,31 @@
           <p class="field-hint">Only used if we need to follow up about your review.</p>
         </div>
 
+        <div class="field">
+          <label for="client-photo">Your photo <span class="optional">Optional</span></label>
+          <div class="photo-upload">
+            <label class="photo-upload__control" for="client-photo">
+              <span class="photo-upload__icon" aria-hidden="true">＋</span>
+              <span><strong data-photo-name>Choose a profile photo</strong><small>JPG, PNG or WebP · up to 5 MB</small></span>
+            </label>
+            <input id="client-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+            <img class="photo-upload__preview" data-photo-preview alt="Selected profile photo preview" hidden />
+          </div>
+          <p class="field-hint">Your photo is only published with your review if you allow us to share it.</p>
+        </div>
+
         <label class="permission">
           <input type="checkbox" name="permission" value="yes" />
           <span class="checkbox-ui" aria-hidden="true"></span>
-          <span>You may share my review on the Open Stack website, with my name and business where provided.</span>
+          <span>You may share my review on the Open Stack website, including my name, business and photo if provided.</span>
         </label>
 
         <div class="submit-row">
-          <button class="submit-button" type="submit">Send your review <span aria-hidden="true">↗</span></button>
+          <button class="submit-button" type="submit">
+            <span data-submit-label>Send your review</span>
+            <span class="submit-spinner" data-submit-spinner aria-hidden="true" hidden></span>
+            <span data-submit-arrow aria-hidden="true">↗</span>
+          </button>
           <p class="privacy-note"><span aria-hidden="true">⌑</span> Your details are kept private unless you give permission to share your review.</p>
         </div>
         <p class="form-status" data-status role="status" aria-live="polite"></p>

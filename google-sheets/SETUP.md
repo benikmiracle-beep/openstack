@@ -1,6 +1,6 @@
 # Open Stack review sheet setup
 
-This connects the static website to a Google Sheet. New submissions are saved as `PENDING`; only rows marked `APPROVED` with permission to share are shown publicly. The form includes a hidden bot field, but the public endpoint can still receive spam submissions. Review the pending rows before approving anything.
+This connects the static website to a Google Sheet. New submissions are saved as `PENDING`; only rows marked `APPROVED` with permission to share are shown publicly. The public endpoint can receive spam submissions, so review pending rows before approving anything.
 
 ## One-time setup
 
@@ -13,8 +13,12 @@ This connects the static website to a Google Sheet. New submissions are saved as
 
 ## Publishing and updating reviews
 
-In the `Reviews` tab, change a review's `status` to `APPROVED` to show it on the website. Change it back to `PENDING` to hide it. Keep `permission` as `TRUE`; reviews without permission are not displayed. Edit the rating, text, name, business, or tags directly in the row to update a published review. Ratings support half stars from `0.5` through `5`.
+In the `Reviews` tab, change a review's `status` to `APPROVED` to publish it. Keep `permission` as `TRUE`; reviews without permission are not displayed. Set `featured` to `TRUE` to show it on the homepage; the homepage displays up to seven featured reviews. The separate reviews page shows every approved review. Change `featured` back to `FALSE` to keep a review on the full page but remove it from the homepage. Change `status` back to `PENDING` to hide it everywhere. Edit the rating, headline, review text, name, business, or tags directly in the row to update a published review. Ratings support half stars from `0.5` through `5`.
 
-The columns are `createdAt`, `status`, `rating`, `name`, `business`, `review`, `tags`, `permission`, and `email`. Keep the header row in place. Tags are separated with `|`.
+To enable client photo uploads and review headlines, replace the Apps Script code with the current `Code.gs`, save, run `setupReviewsSheet` to add any missing columns, and run `authorizeReviewPhotos` once to allow Drive access. This creates an `Open Stack Review Photos` folder. When a customer uploads a photo and agrees to sharing, the script saves it there and adds its link to the review row. Photo links are only included in the public review list after the review is approved.
+
+The columns are `createdAt`, `status`, `rating`, `name`, `business`, `headline`, `review`, `tags`, `permission`, `email`, `photoUrl`, and `featured`. The connector adds missing `headline`, `photoUrl`, and `featured` headers to an existing sheet automatically. Keep the header row in place. Tags are separated with `|`.
+
+To change a picture yourself, paste a public HTTPS image URL into that review's `photoUrl` cell. Leave it blank to show the client's initials instead.
 
 The public site only receives approved review text, rating, display name, business name, and tags. Email addresses and unapproved submissions stay in the sheet.
