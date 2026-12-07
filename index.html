@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/process.css" />
   <link rel="stylesheet" href="css/reviews.css" />
+  <script src="js/reviews-config.js" defer></script>
+  <script src="js/reviews-data.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 
@@ -374,17 +376,17 @@
         </header>
         <div class="reviews__people" data-review-people role="group" aria-label="Choose a sample testimonial">
           <button class="reviews__person" type="button" data-review-index="0" aria-label="Show sample testimonial 1"
-            aria-pressed="false">01</button>
+            aria-pressed="false"><img src="assets/images/reviwes%201.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="1" aria-label="Show sample testimonial 2"
-            aria-pressed="false">02</button>
+            aria-pressed="false"><img src="assets/images/reviews%202.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="2" aria-label="Show sample testimonial 3"
-            aria-pressed="false">03</button>
+            aria-pressed="false"><img src="assets/images/reviews%203.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="3" aria-label="Show sample testimonial 4"
-            aria-pressed="false">04</button>
+            aria-pressed="false"><img src="assets/images/reviews%204.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="4" aria-label="Show sample testimonial 5"
-            aria-pressed="false">05</button>
+            aria-pressed="false"><img src="assets/images/reviews%205.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="5" aria-label="Show sample testimonial 6"
-            aria-pressed="false">06</button>
+            aria-pressed="false"><img src="assets/images/reviews%206.png" alt="" aria-hidden="true" /></button>
           <button class="reviews__person" type="button" data-review-index="6" aria-label="Show sample testimonial 7"
             aria-pressed="false">07</button>
         </div>
@@ -396,7 +398,7 @@
                   class="review-card__tag">Design</span></div><span class="review-card__sample">SAMPLE 01</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">01</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviwes%201.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client</p>
                   <p class="review-card__role">Business Owner</p>
@@ -419,7 +421,7 @@
                 02</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">02</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviews%202.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client 02</p>
                   <p class="review-card__role">Business Owner</p>
@@ -442,7 +444,7 @@
                 03</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">03</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviews%203.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client 03</p>
                   <p class="review-card__role">Online Store Owner</p>
@@ -464,7 +466,7 @@
                   class="review-card__tag">Design</span></div><span class="review-card__sample">SAMPLE 04</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">04</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviews%204.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client 04</p>
                   <p class="review-card__role">Entrepreneur</p>
@@ -486,7 +488,7 @@
                   class="review-card__tag">Process</span></div><span class="review-card__sample">SAMPLE 05</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">05</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviews%205.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client 05</p>
                   <p class="review-card__role">Small Business Owner</p>
@@ -508,7 +510,7 @@
                   class="review-card__tag">Mobile</span></div><span class="review-card__sample">SAMPLE 06</span>
             </div>
             <div class="review-card__quote">
-              <div class="review-card__person"><span class="review-card__avatar" aria-hidden="true">06</span>
+              <div class="review-card__person"><img class="review-card__avatar" src="assets/images/reviews%206.png" alt="" />
                 <div>
                   <p class="review-card__name">Sample Client 06</p>
                   <p class="review-card__role">Brand Owner</p>
@@ -564,11 +566,30 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p class="site-footer__note">
-        &copy; <span data-year>2026</span> Open Stack. Web development and
-        design company.
-      </p>
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="#top" class="site-footer__wordmark">OPEN STACK<span>.</span></a>
+        <p>We build thoughtful digital experiences for businesses ready to grow.</p>
+      </div>
+      <nav class="site-footer__column" aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="#top">Home</a>
+        <a href="#case-study">Selected work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="site-footer__column">
+        <h2>Get in touch</h2>
+        <a href="#contact">Start a project</a>
+        <a href="#contact">Contact Open Stack</a>
+      </div>
+      <div class="site-footer__column">
+        <h2>Feedback</h2>
+        <a href="#reviews">Client reviews</a>
+        <a href="review.html">Leave a review <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="site-footer__next" href="review.html">Leave a review <span aria-hidden="true">↗</span></a>
+      <p class="site-footer__note">&copy; <span data-year>2026</span> Open Stack. All rights reserved.</p>
     </div>
   </footer>
 </body>

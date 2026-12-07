@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave a Review | Open Stack</title>
+  <meta name="description" content="Share your experience working with Open Stack. Your feedback helps us make every project better." />
+  <meta name="theme-color" content="#070A14" />
+  <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/body.css" />
+  <link rel="stylesheet" href="css/review-page.css" />
+  <script src="js/reviews-config.js" defer></script>
+  <script src="js/review.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="review-header">
+    <a class="review-brand" href="index.html" aria-label="Open Stack home">
+      <img src="images/svg/open-stack_header-logo_on-dark.svg" alt="Open Stack" width="157" height="32" />
+    </a>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to Open Stack</a>
+  </header>
+
+  <main id="main" class="review-main">
+    <div class="review-shell">
+      <div class="review-heading">
+        <p class="eyebrow"><span>01</span> CLIENT FEEDBACK</p>
+        <h1>Tell us how we did<span>.</span></h1>
+        <p class="intro">Thank you for trusting Open Stack with your project. Your honest feedback helps us keep doing thoughtful work for businesses like yours.</p>
+      </div>
+
+      <form class="review-form" data-review-form>
+        <div class="review-form__trap" aria-hidden="true">
+          <label for="company-site">Leave this field empty</label>
+          <input id="company-site" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <fieldset class="rating-field">
+          <legend>How would you rate your experience? <span aria-hidden="true">*</span></legend>
+          <div class="rating-picker">
+            <div class="rating-stars" role="radiogroup" aria-label="Choose a rating" data-rating-stars>
+              <span class="rating-star" data-star>
+                <span class="rating-glyph" aria-hidden="true">★</span>
+                <input id="rating-05" name="rating" type="radio" value="0.5" required /><label for="rating-05" aria-label="Half star"></label>
+                <input id="rating-10" name="rating" type="radio" value="1" /><label for="rating-10" aria-label="1 star"></label>
+              </span>
+              <span class="rating-star" data-star>
+                <span class="rating-glyph" aria-hidden="true">★</span>
+                <input id="rating-15" name="rating" type="radio" value="1.5" /><label for="rating-15" aria-label="1 and a half stars"></label>
+                <input id="rating-20" name="rating" type="radio" value="2" /><label for="rating-20" aria-label="2 stars"></label>
+              </span>
+              <span class="rating-star" data-star>
+                <span class="rating-glyph" aria-hidden="true">★</span>
+                <input id="rating-25" name="rating" type="radio" value="2.5" /><label for="rating-25" aria-label="2 and a half stars"></label>
+                <input id="rating-30" name="rating" type="radio" value="3" /><label for="rating-30" aria-label="3 stars"></label>
+              </span>
+              <span class="rating-star" data-star>
+                <span class="rating-glyph" aria-hidden="true">★</span>
+                <input id="rating-35" name="rating" type="radio" value="3.5" /><label for="rating-35" aria-label="3 and a half stars"></label>
+                <input id="rating-40" name="rating" type="radio" value="4" /><label for="rating-40" aria-label="4 stars"></label>
+              </span>
+              <span class="rating-star" data-star>
+                <span class="rating-glyph" aria-hidden="true">★</span>
+                <input id="rating-45" name="rating" type="radio" value="4.5" /><label for="rating-45" aria-label="4 and a half stars"></label>
+                <input id="rating-50" name="rating" type="radio" value="5" /><label for="rating-50" aria-label="5 stars"></label>
+              </span>
+            </div>
+            <output class="rating-value" data-rating-value aria-live="polite"><span data-rating-number></span></output>
+          </div>
+          <p class="field-hint" data-rating-hint>Click the left half of a star for a half rating, or the right half for a full star.</p>
+        </fieldset>
+
+        <fieldset class="tag-field">
+          <legend>What would you like to highlight? <span class="optional">Choose any that apply</span></legend>
+          <div class="tag-options">
+            <label class="tag-option"><input type="checkbox" name="tags" value="Design &amp; branding" /><span>Design &amp; branding</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Website development" /><span>Website development</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Communication" /><span>Communication</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Project process" /><span>Project process</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Results" /><span>Results</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Overall experience" /><span>Overall experience</span></label>
+            <label class="tag-option"><input type="checkbox" name="tags" value="Other" data-other-tag /><span>Other</span></label>
+          </div>
+          <div class="other-highlight" data-other-highlight hidden>
+            <label class="visually-hidden" for="other-highlight">Your highlight</label>
+            <input id="other-highlight" name="otherHighlight" type="text" maxlength="80" placeholder="Add your own highlight" />
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="review-text">Your review <span aria-hidden="true">*</span></label>
+          <textarea id="review-text" name="review" rows="6" maxlength="1200" required placeholder="What stood out about working with us? Tell us about the process, the result, or anything you think future clients should know."></textarea>
+          <div class="field-meta"><span>Share as much or as little as you like.</span><span><span data-count>0</span> / 1200</span></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="client-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="client-name" name="name" autocomplete="name" required maxlength="100" placeholder="e.g. Alex Morgan" />
+          </div>
+          <div class="field">
+            <label for="business">Business <span class="optional">Optional</span></label>
+            <input id="business" name="business" autocomplete="organization" maxlength="120" placeholder="Your business name" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="optional">Optional</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@company.com" />
+          <p class="field-hint">Only used if we need to follow up about your review.</p>
+        </div>
+
+        <label class="permission">
+          <input type="checkbox" name="permission" value="yes" />
+          <span class="checkbox-ui" aria-hidden="true"></span>
+          <span>You may share my review on the Open Stack website, with my name and business where provided.</span>
+        </label>
+
+        <div class="submit-row">
+          <button class="submit-button" type="submit">Send your review <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Your details are kept private unless you give permission to share your review.</p>
+        </div>
+        <p class="form-status" data-status role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="contact-note">Need to speak with us directly? <a href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </main>
+
+  <footer class="review-footer">
+    <a href="index.html" class="footer-wordmark">OPEN STACK<span>.</span></a>
+    <p>We build thoughtful digital experiences for ambitious businesses.</p>
+    <small>© <span data-year></span> Open Stack</small>
+  </footer>
+</body>
+</html>
